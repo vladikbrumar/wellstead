@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Brand design tokens */
+    --bg: #0A0D1A;
+    --surface: #111424;
+    --text: #F5F7FA;
+    --muted: #C8CFDA;
+    --accent: #7CA9FF;
+    --accent-600: #5F8FEF;
+    --line: rgba(255, 255, 255, 0.06);
+
+    /* Shadcn tokens mapped to brand */
+    --background: 10 13 26;
+    --foreground: 245 247 250;
+    --card: 17 20 36;
+    --card-foreground: 245 247 250;
+    --popover: 17 20 36;
+    --popover-foreground: 245 247 250;
+    --primary: 124 169 255;
+    --primary-foreground: 10 13 26;
+    --secondary: 200 207 218;
+    --secondary-foreground: 10 13 26;
+    --muted: 200 207 218;
+    --muted-foreground: 200 207 218;
+    --accent: 124 169 255;
+    --accent-foreground: 10 13 26;
+    --destructive: 239 68 68;
+    --destructive-foreground: 245 247 250;
+    --border: 255 255 255 / 0.06;
+    --input: 255 255 255 / 0.06;
+    --ring: 124 169 255;
+    --radius: 16px;
+
+    /* Fonts */
+    --font-inter: 'Inter', system-ui, sans-serif;
+    --font-montserrat: 'Montserrat', system-ui, sans-serif;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-[var(--bg)] text-[var(--text)] font-sans antialiased;
+    font-family: var(--font-inter);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-montserrat);
+    letter-spacing: var(--letter-spacing-heading, 0.02em);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .surface {
+    background-color: var(--surface);
+  }
+
+  .line {
+    border-color: var(--line);
+  }
+
+  .transition-smooth {
+    transition-timing-function: cubic-bezier(0.2, 0.6, 0, 1);
+  }
+}
+
+/* Accessibility - Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus styles for accessibility */
+@layer base {
+  *:focus-visible {
+    @apply outline-none ring-2 ring-[var(--accent)] ring-offset-2 ring-offset-[var(--bg)] rounded;
+  }
+}
